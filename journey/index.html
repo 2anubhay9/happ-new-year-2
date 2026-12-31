@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little New Year's magic for you</title>
+<meta name="description" content="Open the gift.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff9d42' d='M9 4q7-4 14 0 4 10-2 22H11Q5 14 9 4z'/%3E%3Cpath fill='%23fff1c9' d='M16 15q4 6 0 10-4-4 0-10z'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header>
+  <nav id="steps" aria-label="Story" inert></nav>
+  <button id="sound" type="button" aria-pressed="true">sound on</button>
+</header>
+
+<main>
+  <section class="scene" id="s-gift" aria-labelledby="t-gift">
+    <button id="gift" type="button" aria-label="Open the gift"></button>
+    <div class="words">
+      <h1 id="t-gift">A little New Year's magic for you</h1>
+      <form id="ask" novalidate>
+        <label for="who">To open your gift, write your name</label>
+        <div class="line">
+          <input id="who" type="text" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="go" dir="auto">
+          <button type="submit">That's me</button>
+        </div>
+      </form>
+      <p id="hint" class="mono" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="scene" id="s-tree" aria-labelledby="t-tree" inert>
+    <div class="words">
+      <h2 id="t-tree">From cozy holiday nights to a brand new beginning</h2>
+      <p>Every twinkling light reminds me of the warmth and happiness you bring into my life.</p>
+      <button class="go" data-go="2" type="button">Show our memories</button>
+    </div>
+  </section>
+
+  <section class="scene" id="s-memories" aria-labelledby="t-memories" inert>
+    <div class="top">
+      <h2 id="t-memories">Candlelit memories with you</h2>
+      <p>Light each candle to see what I see.</p>
+    </div>
+    <ul id="photos"></ul>
+    <button class="go" data-go="3" type="button">Walk to the lake</button>
+  </section>
+
+  <section class="scene" id="s-wish" aria-labelledby="t-wish" inert>
+    <form class="words" id="wish-form">
+      <h2 id="t-wish">Write a wish on the lantern</h2>
+      <label for="wish">It stays between you and the sky. Nothing is saved or sent.</label>
+      <textarea id="wish" rows="2" maxlength="80" enterkeyhint="done" dir="auto"></textarea>
+      <button class="go" type="submit">Light it and let go</button>
+    </form>
+  </section>
+
+  <section class="scene" id="s-finale" aria-labelledby="t-finale" inert>
+    <div class="words">
+      <h2 id="t-finale">Happy New Year</h2>
+      <p>Tap the sky to release another lantern.</p>
+      <div class="row">
+        <button class="go" id="read" type="button">Read my letter</button>
+        <button class="quiet" id="replay" type="button">Replay our story</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="letter" aria-label="My letter to you">
+  <div id="letter-text"></div>
+  <button class="quiet" id="fold" type="button">Fold it away</button>
+</dialog>
+
+<p id="loading" class="mono" role="status">wrapping your gift</p>
+<noscript><p class="mono">Please turn on JavaScript to open your gift.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
